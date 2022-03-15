@@ -37,6 +37,16 @@
             android:drawableStart="@drawable/ic_screenshot"
             android:text="@string/action_screenshot" />
 
+        <Button
+            android:id="@+id/action_clear_all"
+            style="@style/OverviewActionButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/overview_actions_button_spacing"
+            android:drawableStart="@drawable/ic_clear_all"
+            android:text="@string/recents_clear_all"
+            android:theme="@style/ThemeControlHighlightWorkspaceColor" />
+
     </LinearLayout>
 
 </com.android.quickstep.views.OverviewActionsView>
