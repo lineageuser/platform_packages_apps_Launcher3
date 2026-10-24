@@ -68,9 +68,11 @@ public class SearchTransitionController extends RecyclerViewAnimationController 
             }));
         }
         mAllAppsContainerView.getFloatingHeaderView().setFloatingRowsCollapsed(true);
-        mAllAppsContainerView.getFloatingHeaderView().setVisibility(GONE);
-        mAllAppsContainerView.getFloatingHeaderView().maybeSetTabVisibility(GONE);
-        mAllAppsContainerView.getAppsRecyclerViewContainer().setVisibility(GONE);
+        // Hide A-Z apps while going to search so taps can't land on apps behind the results.
+        int azVisibility = goingToSearch ? GONE : VISIBLE;
+        mAllAppsContainerView.getFloatingHeaderView().setVisibility(azVisibility);
+        mAllAppsContainerView.getFloatingHeaderView().maybeSetTabVisibility(azVisibility);
+        mAllAppsContainerView.getAppsRecyclerViewContainer().setVisibility(azVisibility);
         getRecyclerView().setVisibility(VISIBLE);
     }
 
