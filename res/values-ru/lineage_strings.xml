@@ -31,7 +31,9 @@
     <string name="settings_lock_layout_summary_off">Иконки и виджеты могут быть добавлены, удалены и перемещены на главный экран</string>
     <string name="settings_edit_widgets_error">Невозможно добавить виджеты на главный экран</string>
     <string name="unlock_layout_button_text">Разблокировать макет</string>
-    <string name="rename_app">Переименовать</string>
+    <string name="rename_app">Изменить</string>
     <string name="reset_app_title">Сбросить название</string>
     <string name="rename_app_dialog_title">Переименовать приложение</string>
+    <string name="hide_app">Скрыть</string>
+    <string name="hide_app_done">Приложение скрыто. Вернуть его можно в разделе «Скрытые и защищенные приложения»</string>
 </resources>
