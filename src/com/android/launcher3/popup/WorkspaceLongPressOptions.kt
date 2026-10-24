@@ -24,6 +24,7 @@ import android.provider.Settings
 import android.text.TextUtils
 import android.view.View
 import android.widget.Toast
+import com.android.launcher3.AbstractFloatingView
 import com.android.launcher3.Flags
 import com.android.launcher3.Launcher
 import com.android.launcher3.LauncherPrefs
@@ -39,7 +40,6 @@ import com.android.launcher3.homescreenfiles.HomeScreenFilesUtils
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent.IGNORE
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_ADD_NEW_APPS_TO_HOME_SCREEN_TOGGLE_DISABLED
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_ADD_NEW_APPS_TO_HOME_SCREEN_TOGGLE_ENABLED
-import com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_ALL_APPS_TAP_OR_LONGPRESS
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_CREATE_NEW_FOLDER_BUTTON_TAP_OR_LONGPRESS
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_DESKTOP_MODE_TASKBAR_PINNED_TOGGLE_DISABLED
 import com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_DESKTOP_MODE_TASKBAR_PINNED_TOGGLE_ENABLED
@@ -83,11 +83,12 @@ object WorkspaceLongPressOptions {
             addNotificationDotToggle(ctx)
             addAddNewAppsToggle(ctx)
             addAlwaysShowTaskbarToggle(ctx)
+            addLayoutLockOption(ctx)
         } else {
             addWallpaperOption()
             addWidgetsOption(ctx)
             addEditHomeScreenOption()
-            addAllAppsOption()
+            addLayoutLockOption(ctx)
             addFolderCreationOption()
             addHomeOrganizerOption()
             addSettingsOption()
@@ -174,18 +175,19 @@ object WorkspaceLongPressOptions {
         }
     }
 
-    private fun MutableList<PopupData>.addAllAppsOption() {
+    private fun MutableList<PopupData>.addLayoutLockOption(ctx: Context) {
+        // Shown in both states so the layout can always be unlocked again from here
+        val isLayoutLocked = LauncherPrefs.WORKSPACE_LOCK.get(ctx)
         add(
             PopupData(
-                R.drawable.ic_apps,
-                R.string.all_apps_button_label,
+                if (isLayoutLocked) R.drawable.ic_layout_unlock else R.drawable.ic_layout_lock,
+                if (isLayoutLocked) R.string.unlock_layout_button_text
+                else R.string.settings_lock_layout_title,
                 SYSTEM_SHORTCUT,
-                LAUNCHER_ALL_APPS_TAP_OR_LONGPRESS,
+                IGNORE,
             ) { ac, _, _ ->
-                (ac as? Launcher)?.apply {
-                    activityComponent.keyboardStateManager.launchedFromA11y = true
-                    stateManager.goToState(LauncherState.ALL_APPS)
-                }
+                LauncherPrefs.get(ac.asContext()).put(LauncherPrefs.WORKSPACE_LOCK, !isLayoutLocked)
+                AbstractFloatingView.closeAllOpenViews(ac)
             }
         )
     }
