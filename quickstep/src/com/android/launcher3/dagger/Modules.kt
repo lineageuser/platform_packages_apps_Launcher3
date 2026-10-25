@@ -376,6 +376,7 @@ object TaskOverlayModule {
             TaskShortcutFactory.MODAL,
             TaskShortcutFactory.STORAGE_SCOPES,
             TaskShortcutFactory.CONTACT_SCOPES,
+            TaskShortcutFactory.UNINSTALL,
         )
 }
 
