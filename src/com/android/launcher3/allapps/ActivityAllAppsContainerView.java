@@ -88,7 +88,9 @@ import com.android.launcher3.pm.UserCache;
 import com.android.launcher3.recyclerview.AllAppsRecyclerViewPool;
 import com.android.launcher3.util.BlurBackgroundHelper;
 import com.android.launcher3.util.DefaultsValueProvider;
+import com.android.launcher3.util.DrawerFolders;
 import com.android.launcher3.util.ItemInfoMatcher;
+import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.Themes;
 import com.android.launcher3.util.ViewEx;
 import com.android.launcher3.views.ActivityContext;
@@ -153,6 +155,7 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
     private final Paint mNavBarScrimPaint;
     private final int mHeaderProtectionColor;
     private final int mPrivateSpaceBottomExtraSpace;
+    @Nullable private SafeCloseable mDrawerFoldersListener;
     protected AllAppsPagedView mViewPager;
     protected FloatingHeaderView mHeader;
     protected final List<AllAppsRow> mAdditionalHeaderRows = new ArrayList<>();
@@ -360,12 +363,20 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
             mSearchUiDelegate.onInitializeSearchBar();
         }
         mActivityContext.addOnDeviceProfileChangeListener(this);
+        mDrawerFoldersListener = DrawerFolders.addChangeListener(() -> {
+            mAH.get(AdapterHolder.MAIN).mAppsList.onAppsUpdated();
+            mAH.get(AdapterHolder.WORK).mAppsList.onAppsUpdated();
+        });
     }
 
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         mActivityContext.removeOnDeviceProfileChangeListener(this);
+        if (mDrawerFoldersListener != null) {
+            mDrawerFoldersListener.close();
+            mDrawerFoldersListener = null;
+        }
     }
 
     public SearchUiManager getSearchUiManager() {

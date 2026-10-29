@@ -33,9 +33,19 @@
     <string name="settings_lock_layout_summary_off">Icons and widgets can be added, removed and moved on the homescreen</string>
     <string name="settings_edit_widgets_error">It\'s not possible to add widgets to the home screen</string>
     <string name="unlock_layout_button_text">Unlock layout</string>
-    <string name="rename_app">Rename</string>
+    <string name="rename_app">Edit</string>
     <string name="reset_app_title">Reset name</string>
-    <string name="rename_app_dialog_title">Rename app</string>
     <string name="hide_app">Hide</string>
     <string name="hide_app_done">App hidden. You can show it again in Hidden &amp; Protected apps</string>
+    <string name="edit_app_dialog_title">Edit shortcut</string>
+    <string name="edit_app_dialog_label">App label</string>
+    <string name="edit_folder_dialog_title">Edit folder</string>
+    <string name="edit_folder_dialog_label">Folder name</string>
+    <string name="edit_dialog_done">Done</string>
+    <string name="drawer_folder_new">New folder</string>
+    <string name="drawer_folder_default_title">Folder</string>
+    <string name="drawer_folder_add_apps">Add apps</string>
+    <string name="drawer_folder_remove_apps">Remove apps</string>
+    <string name="drawer_folder_delete">Delete folder</string>
+    <string name="drawer_folder_back">Back</string>
 </resources>

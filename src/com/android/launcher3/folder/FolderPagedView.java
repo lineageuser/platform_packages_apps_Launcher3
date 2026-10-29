@@ -256,6 +256,7 @@ public class FolderPagedView extends PagedView<View> implements ClipPathView {
                     getContext()), null , api, BubbleTextView.DISPLAY_FOLDER);
         } else {
             icon = mViewCache.getView(R.layout.folder_application, getContext(), null);
+            mFolder.prepareItemView((BubbleTextView) icon);
             ((BubbleTextView) icon).applyFromWorkspaceItem((WorkspaceItemInfo) item);
         }
 

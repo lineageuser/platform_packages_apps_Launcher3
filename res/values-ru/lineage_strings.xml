@@ -33,7 +33,17 @@
     <string name="unlock_layout_button_text">Разблокировать макет</string>
     <string name="rename_app">Изменить</string>
     <string name="reset_app_title">Сбросить название</string>
-    <string name="rename_app_dialog_title">Переименовать приложение</string>
     <string name="hide_app">Скрыть</string>
     <string name="hide_app_done">Приложение скрыто. Вернуть его можно в разделе «Скрытые и защищенные приложения»</string>
+    <string name="edit_app_dialog_title">Изменение ярлыка</string>
+    <string name="edit_app_dialog_label">Метка приложения</string>
+    <string name="edit_folder_dialog_title">Изменение папки</string>
+    <string name="edit_folder_dialog_label">Название папки</string>
+    <string name="edit_dialog_done">Готово</string>
+    <string name="drawer_folder_new">Новая папка</string>
+    <string name="drawer_folder_default_title">Папка</string>
+    <string name="drawer_folder_add_apps">Добавить приложения</string>
+    <string name="drawer_folder_remove_apps">Убрать приложения</string>
+    <string name="drawer_folder_delete">Удалить папку</string>
+    <string name="drawer_folder_back">Назад</string>
 </resources>
