@@ -125,6 +125,12 @@ public class DrawerFolder extends Folder {
     }
 
     @Override
+    View getAnimationBackgroundView() {
+        // The app drawer is scaled down behind the folder, like the workspace on the home screen
+        return mActivityContext instanceof Launcher launcher ? launcher.getAppsView() : null;
+    }
+
+    @Override
     void prepareItemView(BubbleTextView icon) {
         // Not themed, like the apps of the drawer, unlike the home screen
         icon.setThemeIconsOverride(false);
