@@ -16,18 +16,12 @@
         android:title="@string/auto_add_shortcuts_label"
         launcher:logIdOff="614"
         launcher:logIdOn="613" />
-    <PreferenceScreen
-        android:key="app_list_settings"
+    <SwitchPreference
+        android:defaultValue="@bool/apps_list_pref_two_lines_toggle"
+        android:key="pref_enable_two_line_toggle"
         android:persistent="true"
-        android:summary="@string/app_list_pref_screen_desc"
-        android:title="@string/app_list_pref_screen_title" >
-        <SwitchPreference
-            android:defaultValue="@bool/apps_list_pref_two_lines_toggle"
-            android:key="pref_enable_two_line_toggle"
-            android:persistent="true"
-            android:summary="@string/app_list_pref_screen_enable_two_line_summary"
-            android:title="@string/app_list_pref_screen_enable_two_line_title" />
-    </PreferenceScreen>
+        android:summary="@string/drawer_two_line_labels_summary"
+        android:title="@string/drawer_two_line_labels" />
     <Preference
         android:key="pref_trust_apps"
         android:persistent="false"

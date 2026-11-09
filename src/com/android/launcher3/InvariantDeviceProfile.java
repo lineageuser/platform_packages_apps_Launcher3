@@ -300,7 +300,9 @@ public class InvariantDeviceProfile {
     }
 
     public static boolean isTwoLinesInAllAppsSupported(Context context) {
-        return Utilities.isEnglishLanguage(context);
+        // Two-line labels are offered in all languages, long names that don't fit on the second
+        // line are ellipsized.
+        return true;
     }
 
     private void initGridForDisplayOption(

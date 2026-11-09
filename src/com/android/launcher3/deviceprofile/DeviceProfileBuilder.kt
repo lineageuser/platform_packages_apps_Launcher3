@@ -347,12 +347,15 @@ class DeviceProfileBuilder(
                 allAppsTopPadding,
             )
         if (inv.enableTwoLinesInAllApps && allAppsProfile.maxAllAppsTextLineCount != 2) {
-            // Add extra textHeight to the existing allAppsCellHeight.
-            allAppsProfile =
-                allAppsProfile.copyWithCellHeightPx(
-                    allAppsProfile.cellHeightPx +
-                        Utilities.calculateTextHeight(allAppsProfile.iconTextSizePx)
-                )
+            // Only grow the cell if the icon plus two lines of text (and a small gap to the next
+            // row) doesn't already fit; most grids have enough room below a single-line label.
+            val textHeight = Utilities.calculateTextHeight(allAppsProfile.iconTextSizePx)
+            val requiredHeight =
+                allAppsProfile.iconSizePx + allAppsProfile.iconDrawablePaddingPx +
+                    2 * textHeight + textHeight / 2
+            if (requiredHeight > allAppsProfile.cellHeightPx) {
+                allAppsProfile = allAppsProfile.copyWithCellHeightPx(requiredHeight)
+            }
         }
         val bottomSheetProfile =
             createBottomSheetProfile(

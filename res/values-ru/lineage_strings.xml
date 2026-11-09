@@ -46,4 +46,6 @@
     <string name="drawer_folder_remove_apps">Убрать приложения</string>
     <string name="drawer_folder_delete">Удалить папку</string>
     <string name="drawer_folder_back">Назад</string>
+    <string name="drawer_two_line_labels">Подписи значков в меню в две строки</string>
+    <string name="drawer_two_line_labels_summary">Переносить длинные названия приложений на вторую строку</string>
 </resources>
