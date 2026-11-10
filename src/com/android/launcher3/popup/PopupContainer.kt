@@ -126,7 +126,7 @@ open class PopupContainer<T : ActivityContext>(
         activityContext: ActivityContext,
         itemView: View,
     ) {
-        if (Flags.expandableLongPressMenu()) {
+        if (true /* expandableLongPressMenu */) {
             showPopupData(systemShortcuts)
         } else {
             systemShortcutsCount = systemShortcuts.size

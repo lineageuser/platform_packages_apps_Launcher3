@@ -68,7 +68,7 @@ class PopupControllerForAppIcon : PopupController {
             container.deepShortcutDragHandler =
                 LauncherDeepShortcutDragHandler(activityContext as Launcher, container)
             container.configureForLauncher(activityContext, item)
-            if (Flags.expandableLongPressMenu()) {
+            if (true /* expandableLongPressMenu */) {
                 val systemShortcutRedesign =
                     systemShortcuts.map { shortcut ->
                         PopupItem(
