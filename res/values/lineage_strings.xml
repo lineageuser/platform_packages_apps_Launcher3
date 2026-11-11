@@ -50,4 +50,15 @@
     <string name="drawer_folder_back">Back</string>
     <string name="drawer_two_line_labels">Two-line icon labels in drawer</string>
     <string name="drawer_two_line_labels_summary">Wrap long app names onto a second line</string>
+    <string name="pref_recents_style_title">Recent apps style</string>
+    <string-array name="pref_recents_style_entries" translatable="false">
+        <item>@string/pref_recents_style_aosp</item>
+        <item>@string/pref_recents_style_stack</item>
+    </string-array>
+    <string-array name="pref_recents_style_values" translatable="false">
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="pref_recents_style_aosp" translatable="false">Default</string>
+    <string name="pref_recents_style_stack" translatable="false">iOS</string>
 </resources>

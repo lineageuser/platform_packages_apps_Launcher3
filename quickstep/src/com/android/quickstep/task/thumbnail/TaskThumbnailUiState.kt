@@ -30,6 +30,7 @@ sealed class TaskThumbnailUiState {
     data class AppLocked(
         @ColorInt val backgroundColor: Int,
         @Appearance val systemBarsAppearance: Int? = null,
+        val snapshot: Snapshot? = null,
     ) : TaskThumbnailUiState()
 
     data object LiveTile : TaskThumbnailUiState()

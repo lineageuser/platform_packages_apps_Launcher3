@@ -84,7 +84,15 @@ object TaskUiStateMapper {
                 }
             }
             taskData.isAppLocked ->
-                AppLocked(taskData.backgroundColor, taskData.systemBarsAppearance)
+                AppLocked(
+                    taskData.backgroundColor,
+                    taskData.systemBarsAppearance,
+                    taskData.thumbnailData?.let { data ->
+                        data.thumbnail?.let {
+                            Snapshot(it, data.rotation, taskData.backgroundColor)
+                        }
+                    },
+                )
             taskData.thumbnailData?.thumbnail == null ->
                 BackgroundOnly(taskData.backgroundColor).also {
                     Log.d(

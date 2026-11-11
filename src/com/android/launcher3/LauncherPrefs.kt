@@ -388,6 +388,8 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
 
         @JvmField val SELECT_TIP_SEEN = backedUpItem("launcher.select_tip_seen", false)
 
+        @JvmField val RECENTS_STYLE = backedUpItem("pref_recents_style", "2")
+
         @JvmStatic
         fun <T> backedUpItem(
             sharedPrefKey: String,
