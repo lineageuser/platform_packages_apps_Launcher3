@@ -49,4 +49,6 @@
     <string name="drawer_two_line_labels">Подписи значков в меню в две строки</string>
     <string name="drawer_two_line_labels_summary">Переносить длинные названия приложений на вторую строку</string>
     <string name="pref_recents_style_title">Стиль недавних приложений</string>
+    <string name="pref_icon_press_anim_title">Анимация нажатия на значки</string>
+    <string name="pref_icon_press_anim_summary">Значки слегка сжимаются при касании и пружинят обратно</string>
 </resources>
