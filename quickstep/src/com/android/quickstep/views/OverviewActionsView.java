@@ -26,6 +26,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
@@ -127,6 +128,10 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
     /** Container for the action buttons below a focused, non-split Overview tile. */
     protected LinearLayout mActionButtons;
 
+    /** Free / total memory line under the action buttons. */
+    private TextView mRamInfo;
+    private boolean mRamInfoShown;
+
     @ActionsHiddenFlags
     private int mHiddenFlags;
 
@@ -171,6 +176,38 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
         screenshotButton.setOnClickListener(this);
         View clearAllButton = findViewById(R.id.action_clear_all);
         clearAllButton.setOnClickListener(this);
+        mRamInfo = findViewById(R.id.recents_ram_info);
+        // Follow the action buttons' alpha and visibility, refreshing the numbers each time the
+        // buttons appear.
+        getViewTreeObserver().addOnPreDrawListener(() -> {
+            syncRamInfo();
+            return true;
+        });
+    }
+
+    private void syncRamInfo() {
+        if (mRamInfo == null) {
+            return;
+        }
+        boolean enabled = RecentsRamInfo.isEnabled(getContext());
+        float alpha = mActionButtons.getAlpha();
+        boolean shown = enabled && mActionButtons.getVisibility() == VISIBLE && alpha > 0f;
+        if (shown && !mRamInfoShown) {
+            String text = RecentsRamInfo.freeText(getContext());
+            if (text == null) {
+                shown = false;
+            } else {
+                mRamInfo.setText(text);
+            }
+        }
+        mRamInfoShown = shown;
+        int visibility = shown ? VISIBLE : GONE;
+        if (mRamInfo.getVisibility() != visibility) {
+            mRamInfo.setVisibility(visibility);
+        }
+        if (shown && mRamInfo.getAlpha() != alpha) {
+            mRamInfo.setAlpha(alpha);
+        }
     }
 
     /**
@@ -191,6 +228,7 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
         if (id == R.id.action_screenshot) {
             mCallbacks.onScreenshot();
         } else if (id == R.id.action_clear_all) {
+            RecentsRamInfo.onClearAll(getContext());
             mCallbacks.onClearAllTasksRequested();
         }
     }
@@ -287,6 +325,19 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
     /** Updates vertical margins for different navigation mode or configuration changes. */
     public void updateVerticalMargin(NavigationMode mode) {
         updateActionBarPosition(mActionButtons);
+        updateRamInfoPosition();
+    }
+
+    /** Places the memory line just under the action buttons. */
+    private void updateRamInfoPosition() {
+        if (mDp == null || mRamInfo == null) {
+            return;
+        }
+        LayoutParams params = (LayoutParams) mRamInfo.getLayoutParams();
+        params.topMargin = mDp.getOverviewProfile().getActionsTopMarginPx()
+                + mDp.getOverviewProfile().getActionsHeight()
+                + getResources().getDimensionPixelSize(R.dimen.recents_ram_info_spacing);
+        mRamInfo.setLayoutParams(params);
     }
 
     /** Positions actions buttons according to device settings and insets. */

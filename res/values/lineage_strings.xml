@@ -69,4 +69,9 @@
     <string name="pref_app_spring_anim_summary">Apps open out of their icon on a spring curve and the icon bounces when the app closes</string>
     <string name="pref_recents_spring_anim_title">Spring recent apps animations</string>
     <string name="pref_recents_spring_anim_summary">Cards rise into place when recent apps open from home and settle softer after scrolling. Default style only</string>
+    <string name="pref_recents_ram_info_title">Memory in recents</string>
+    <string name="pref_recents_ram_info_summary">Show free memory under the recent apps buttons and how much was freed after Clear all</string>
+    <string name="recents_ram_info"><xliff:g id="free">%1$s</xliff:g> GB free of <xliff:g id="total">%2$s</xliff:g> GB</string>
+    <string name="recents_ram_freed">Freed <xliff:g id="size">%1$s</xliff:g> GB</string>
+    <string name="recents_ram_freed_mb">Freed <xliff:g id="size">%1$d</xliff:g> MB</string>
 </resources>

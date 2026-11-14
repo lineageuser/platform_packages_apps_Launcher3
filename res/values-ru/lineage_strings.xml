@@ -55,4 +55,9 @@
     <string name="pref_app_spring_anim_summary">Приложения раскрываются из значка по пружинной кривой, а при закрытии значок подпрыгивает</string>
     <string name="pref_recents_spring_anim_title">Пружинные анимации недавних приложений</string>
     <string name="pref_recents_spring_anim_summary">Карточки плавно поднимаются при открытии с рабочего стола и мягче останавливаются после прокрутки. Только для стиля «Default»</string>
+    <string name="pref_recents_ram_info_title">Память в недавних</string>
+    <string name="pref_recents_ram_info_summary">Показывать свободную память под кнопками недавних и сколько освобождено после «Очистить всё»</string>
+    <string name="recents_ram_info">Свободно <xliff:g id="free">%1$s</xliff:g> ГБ из <xliff:g id="total">%2$s</xliff:g> ГБ</string>
+    <string name="recents_ram_freed">Освобождено <xliff:g id="size">%1$s</xliff:g> ГБ</string>
+    <string name="recents_ram_freed_mb">Освобождено <xliff:g id="size">%1$d</xliff:g> МБ</string>
 </resources>
