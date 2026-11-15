@@ -74,4 +74,6 @@
     <string name="recents_ram_info"><xliff:g id="free">%1$s</xliff:g> GB free of <xliff:g id="total">%2$s</xliff:g> GB</string>
     <string name="recents_ram_freed">Freed <xliff:g id="size">%1$s</xliff:g> GB</string>
     <string name="recents_ram_freed_mb">Freed <xliff:g id="size">%1$d</xliff:g> MB</string>
+    <string name="pref_clear_all_wave_title">Clear all wave</string>
+    <string name="pref_clear_all_wave_summary">Recent apps fly away one by one when you clear all</string>
 </resources>
