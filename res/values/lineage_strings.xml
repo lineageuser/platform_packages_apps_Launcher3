@@ -54,13 +54,16 @@
     <string-array name="pref_recents_style_entries" translatable="false">
         <item>@string/pref_recents_style_aosp</item>
         <item>@string/pref_recents_style_stack</item>
+        <item>@string/pref_recents_style_carousel</item>
     </string-array>
     <string-array name="pref_recents_style_values" translatable="false">
         <item>2</item>
         <item>3</item>
+        <item>4</item>
     </string-array>
     <string name="pref_recents_style_aosp" translatable="false">Default</string>
     <string name="pref_recents_style_stack" translatable="false">iOS</string>
+    <string name="pref_recents_style_carousel">Carousel</string>
 
     <!-- Animations -->
     <string name="pref_icon_press_anim_title">Icon press animation</string>
