@@ -2182,8 +2182,9 @@ public abstract class RecentsView<
         DeviceProfile dp = mContainer.getDeviceProfile();
         setOverviewGridEnabled(
                 getStateManager().getState().displayOverviewTasksAsGrid(dp));
-        mActionsView.updateHiddenFlags(HIDDEN_ACTIONS_IN_MENU,
-                dp.getDeviceProperties().isLargeScreen());
+        // Large screens keep the actions bar for "Clear all" and the RAM line; its screenshot and
+        // split buttons are hidden there because those actions are in the task menu.
+        mActionsView.updateHiddenFlags(HIDDEN_ACTIONS_IN_MENU, false);
         setPageSpacing(dp.getOverviewProfile().getPageSpacing());
 
         // Propagate DeviceProfile change event.
@@ -2439,8 +2440,12 @@ public abstract class RecentsView<
         int scroll = getPagedOrientationHandler().getPrimaryScroll(this);
         mClearAllButton.onRecentsViewScroll(scroll, mOverviewGridEnabled);
 
-        // Clear all button alpha was set by the previous line.
-        mActionsView.getIndexScrollAlpha().setValue(1 - mClearAllButton.getScrollAlpha());
+        // Clear all button alpha was set by the previous line. Large screens keep the actions bar
+        // (with "Clear all" and the RAM line) while scrolling and hide the side button instead.
+        boolean largeScreen = mContainer.getDeviceProfile().getDeviceProperties().isLargeScreen();
+        mClearAllButton.setHiddenForActionsBar(largeScreen);
+        mActionsView.getIndexScrollAlpha().setValue(
+                largeScreen ? 1 : 1 - mClearAllButton.getScrollAlpha());
         mUtils.updateCurvedPropertiesForHandheld();
     }
 

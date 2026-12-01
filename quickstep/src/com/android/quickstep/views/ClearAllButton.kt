@@ -52,6 +52,13 @@ constructor(
     var dismissAlpha by MultiPropertyDelegate(clearAllButtonAlpha, Alpha.DISMISS)
     private var splitAlpha by MultiPropertyDelegate(clearAllButtonAlpha, Alpha.SPLIT)
 
+    private var largeScreenAlpha by MultiPropertyDelegate(clearAllButtonAlpha, Alpha.LARGE_SCREEN)
+
+    /** Large screens use the "Clear all" in the actions bar instead of this one. */
+    fun setHiddenForActionsBar(hidden: Boolean) {
+        largeScreenAlpha = if (hidden) 0f else 1f
+    }
+
     fun setSplitSelectionActive(isActive: Boolean) {
         splitAlpha = if (isActive) 0f else 1f
     }
@@ -244,6 +251,7 @@ constructor(
             VISIBILITY,
             DISMISS,
             SPLIT,
+            LARGE_SCREEN,
         }
 
         @JvmField

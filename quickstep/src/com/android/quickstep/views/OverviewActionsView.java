@@ -291,6 +291,23 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
         return mMultiValueAlpha.get(INDEX_CONTENT_ALPHA);
     }
 
+    /**
+     * On large screens screenshot lives in the task menu, so the bar only keeps "Clear all"
+     * (and the RAM line).
+     */
+    private void updateForLargeScreen() {
+        if (mDp == null) {
+            return;
+        }
+        boolean largeScreen = mDp.getDeviceProperties().isLargeScreen();
+        findViewById(R.id.action_screenshot).setVisibility(largeScreen ? GONE : VISIBLE);
+        View clearAllButton = findViewById(R.id.action_clear_all);
+        MarginLayoutParams clearAllParams = (MarginLayoutParams) clearAllButton.getLayoutParams();
+        clearAllParams.setMarginStart(largeScreen ? 0 : getResources().getDimensionPixelSize(
+                R.dimen.overview_actions_button_spacing));
+        clearAllButton.setLayoutParams(clearAllParams);
+    }
+
     public MultiPropertyFactory<View>.MultiProperty getVisibilityAlpha() {
         return mMultiValueAlpha.get(INDEX_VISIBILITY_ALPHA);
     }
@@ -381,6 +398,7 @@ public class OverviewActionsView<T extends OverlayUICallbacks> extends FrameLayo
     public void updateDimension(DeviceProfile dp, Rect taskSize) {
         mDp = dp;
         mTaskSize.set(taskSize);
+        updateForLargeScreen();
         updateVerticalMargin(DisplayController.getNavigationMode(getContext()));
         requestLayout();
     }

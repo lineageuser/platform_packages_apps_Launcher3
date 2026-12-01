@@ -30,12 +30,15 @@ object RecentsStyle {
     const val CAROUSEL = 4
 
     @JvmStatic
-    fun get(context: Context): Int =
-        when (LauncherPrefs.get(context).get(LauncherPrefs.RECENTS_STYLE).toIntOrNull()) {
+    fun get(context: Context): Int {
+        // Large screens show recents as a grid; the styles are hidden in settings there.
+        if (context.resources.configuration.smallestScreenWidthDp >= 600) return AOSP
+        return when (LauncherPrefs.get(context).get(LauncherPrefs.RECENTS_STYLE).toIntOrNull()) {
             STACK -> STACK
             CAROUSEL -> CAROUSEL
             else -> AOSP
         }
+    }
 
     /** Spring entry / scroll animations, only used by the default style. */
     @JvmStatic

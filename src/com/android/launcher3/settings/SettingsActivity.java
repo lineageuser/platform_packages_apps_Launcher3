@@ -380,6 +380,9 @@ public class SettingsActivity extends FragmentActivity
                         return true;
                     });
                     return true;
+                case "pref_recents_style":
+                    // The styles only apply to the phone carousel, not to the tablet grid
+                    return !info.isLargeScreen(info.realBounds);
             }
             return true;
         }
