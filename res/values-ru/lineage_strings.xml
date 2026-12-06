@@ -46,8 +46,6 @@
     <string name="drawer_folder_remove_apps">Убрать приложения</string>
     <string name="drawer_folder_delete">Удалить папку</string>
     <string name="drawer_folder_back">Назад</string>
-    <string name="drawer_two_line_labels">Подписи значков в меню в две строки</string>
-    <string name="drawer_two_line_labels_summary">Переносить длинные названия приложений на вторую строку</string>
     <string name="pref_recents_style_title">Стиль недавних приложений</string>
     <string name="pref_recents_style_carousel">Карусель</string>
     <string name="pref_icon_press_anim_title">Анимация нажатия на значки</string>
@@ -63,4 +61,6 @@
     <string name="recents_ram_freed_mb">Освобождено <xliff:g id="size">%1$d</xliff:g> МБ</string>
     <string name="pref_clear_all_wave_title">Волна при «Очистить всё»</string>
     <string name="pref_clear_all_wave_summary">Карточки недавних приложений улетают по очереди при очистке</string>
+    <string name="two_line_labels">Подписи значков в две строки</string>
+    <string name="two_line_labels_summary">Переносить длинные названия приложений на вторую строку на рабочем столе и в меню</string>
 </resources>

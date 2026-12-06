@@ -722,6 +722,13 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
             return mDeviceProfile.inv.enableTwoLinesInAllApps;
         }
 
+        // The same toggle covers home screen icons, folder names and icons inside folders. The
+        // label only wraps if the cell has room for the second line.
+        if ((mDisplay == DISPLAY_WORKSPACE || mDisplay == DISPLAY_FOLDER)
+                && mDeviceProfile.inv.enableTwoLinesOnWorkspace) {
+            return true;
+        }
+
         // Otherwise, show two lines if the cell declares it can fit two line label.
         return getCellSpecMaxTextLineCount() == 2;
     }

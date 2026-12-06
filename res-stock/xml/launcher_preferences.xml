@@ -20,8 +20,8 @@
         android:defaultValue="@bool/apps_list_pref_two_lines_toggle"
         android:key="pref_enable_two_line_toggle"
         android:persistent="true"
-        android:summary="@string/drawer_two_line_labels_summary"
-        android:title="@string/drawer_two_line_labels" />
+        android:summary="@string/two_line_labels_summary"
+        android:title="@string/two_line_labels" />
     <Preference
         android:key="pref_trust_apps"
         android:persistent="false"

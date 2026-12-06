@@ -169,6 +169,7 @@ public class InvariantDeviceProfile {
 
     private String mLocale = "";
     public boolean enableTwoLinesInAllApps = false;
+    public boolean enableTwoLinesOnWorkspace = false;
 
     // If non-negative, the workspace row with which top of the all apps container is to be aligned
     // with.
@@ -240,8 +241,7 @@ public class InvariantDeviceProfile {
                     onConfigChanged();
                 }
                 Trace.endSection();
-            } else if (ENABLE_TWOLINE_ALLAPPS_TOGGLE.getSharedPrefKey().equals(key)
-                    && enableTwoLinesInAllApps != prefs.get(ENABLE_TWOLINE_ALLAPPS_TOGGLE)) {
+            } else if (ENABLE_TWOLINE_ALLAPPS_TOGGLE.getSharedPrefKey().equals(key)) {
                 onConfigChanged();
             } else if (WORKSPACE_ITEMS_LABEL_HIDDEN.getSharedPrefKey().equals(key)
                     && com.android.systemui.shared.Flags.workspaceItemsLabelHidden()) {
@@ -309,6 +309,9 @@ public class InvariantDeviceProfile {
             LauncherDisplayInfo displayInfo, DisplayOption displayOption) {
         Context context = displayInfo.context;
         enableTwoLinesInAllApps = isTwoLinesInAllAppsSupported(context)
+                && mPrefs.get(ENABLE_TWOLINE_ALLAPPS_TOGGLE);
+        enableTwoLinesOnWorkspace = !(com.android.systemui.shared.Flags.workspaceItemsLabelHidden()
+                && mPrefs.get(WORKSPACE_ITEMS_LABEL_HIDDEN))
                 && mPrefs.get(ENABLE_TWOLINE_ALLAPPS_TOGGLE);
         mLocale = context.getResources().getConfiguration().locale.toString();
 
