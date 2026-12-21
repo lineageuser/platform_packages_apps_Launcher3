@@ -28,6 +28,10 @@
             android:summary="@string/app_list_pref_screen_enable_two_line_summary"
             android:title="@string/app_list_pref_screen_enable_two_line_title" />
     </PreferenceScreen>
+    <Preference
+        android:key="pref_trust_apps"
+        android:persistent="false"
+        android:title="@string/trust_apps_manager_name" />
     <PreferenceScreen
         android:key="pref_developer_options"
         android:persistent="false"

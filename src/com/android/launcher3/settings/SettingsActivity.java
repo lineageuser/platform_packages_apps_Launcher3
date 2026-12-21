@@ -61,6 +61,8 @@ import com.android.launcher3.Utilities;
 import com.android.launcher3.dagger.LauncherComponentProvider;
 import com.android.launcher3.display.DisplayController;
 import com.android.launcher3.display.LauncherDisplayInfo;
+import com.android.launcher3.lineage.LineageUtils;
+import com.android.launcher3.lineage.trust.TrustAppsActivity;
 import com.android.launcher3.util.SafeCloseable;
 import com.android.launcher3.util.SettingsCache;
 
@@ -88,6 +90,7 @@ public class SettingsActivity extends FragmentActivity
     public static final String HOME_SEARCH_BAR_SETTINGS = "home_search_bar_settings";
     public static final String KEY_SEARCH_PROVIDER = "pref_search_provider";
     public static final String KEY_CUSTOMIZE_SEARCH = "pref_customize_search_bar";
+    public static final String KEY_TRUST_APPS = "pref_trust_apps";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -367,6 +370,16 @@ public class SettingsActivity extends FragmentActivity
                 }
                 case HOME_SEARCH_BAR_SETTINGS:
                     return Flags.enableFixedQsbAtBottom();
+                case KEY_TRUST_APPS:
+                    preference.setOnPreferenceClickListener(p -> {
+                        LineageUtils.showLockScreen(getActivity(),
+                                getString(R.string.trust_apps_manager_name), () -> {
+                            Intent intent = new Intent(getActivity(), TrustAppsActivity.class);
+                            startActivity(intent);
+                        });
+                        return true;
+                    });
+                    return true;
             }
             return true;
         }
