@@ -17,6 +17,7 @@
 package com.android.launcher3.dagger
 
 import android.net.Uri
+import com.android.launcher3.util.SettingsCache.DOUBLE_TAP_SLEEP_GESTURE_URI
 import com.android.launcher3.util.SettingsCache.NAVIGATION_BAR_HINT_URI
 import com.android.launcher3.util.SettingsCache.NOTIFICATION_BADGING_URI
 import com.android.launcher3.util.SettingsCache.TOUCHPAD_NATURAL_SCROLLING
@@ -32,6 +33,11 @@ object SettingsModule {
     @IntoSet
     @Named("SETTINGS_ENABLED_BY_DEFAULT")
     fun provideNavigationBarHintDefaults(): Uri = NAVIGATION_BAR_HINT_URI
+
+    @Provides
+    @IntoSet
+    @Named("SETTINGS_ENABLED_BY_DEFAULT")
+    fun provideDoubleTapSleepGestureDefaults(): Uri = DOUBLE_TAP_SLEEP_GESTURE_URI
 
     @Provides
     @IntoSet

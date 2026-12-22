@@ -82,6 +82,9 @@ public class SettingsCache extends ContentObserver {
     /** Hidden field Settings.System.NAVIGATION_BAR_HINT, whether the gesture bar is shown. */
     public static final Uri NAVIGATION_BAR_HINT_URI =
             Settings.System.getUriFor("navigation_bar_hint");
+    /** Hidden field Settings.System.DOUBLE_TAP_SLEEP_GESTURE, shared with SystemUI. */
+    public static final Uri DOUBLE_TAP_SLEEP_GESTURE_URI =
+            Settings.System.getUriFor("double_tap_sleep_gesture");
 
     private static final String SYSTEM_URI_PREFIX = Settings.System.CONTENT_URI.toString();
     private static final String GLOBAL_URI_PREFIX = Settings.Global.CONTENT_URI.toString();
