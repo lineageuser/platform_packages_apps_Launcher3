@@ -16,11 +16,13 @@
 
 package com.android.launcher3;
 
+import static com.android.launcher3.LauncherPrefs.ALLAPPS_THEMED_ICONS;
 import static com.android.launcher3.LauncherPrefs.DB_FILE;
 import static com.android.launcher3.LauncherPrefs.ENABLE_TWOLINE_ALLAPPS_TOGGLE;
 import static com.android.launcher3.LauncherPrefs.FIXED_LANDSCAPE_MODE;
 import static com.android.launcher3.LauncherPrefs.GRID_NAME;
 import static com.android.launcher3.LauncherPrefs.NON_FIXED_LANDSCAPE_GRID_NAME;
+import static com.android.launcher3.LauncherPrefs.SHOW_DRAWER_LABELS;
 import static com.android.launcher3.LauncherPrefs.SHOW_QSB_ON_HOMESCREEN;
 import static com.android.launcher3.LauncherPrefs.WORKSPACE_ITEMS_LABEL_HIDDEN;
 import static com.android.launcher3.Utilities.dpiFromPx;
@@ -249,17 +251,24 @@ public class InvariantDeviceProfile {
             } else if (SHOW_QSB_ON_HOMESCREEN.getSharedPrefKey().equals(key)
                     && Flags.enableFixedQsbAtBottom()) {
                 onConfigChanged();
+            } else if (ALLAPPS_THEMED_ICONS.getSharedPrefKey().equals(key)
+                    || SHOW_DRAWER_LABELS.getSharedPrefKey().equals(key)) {
+                onConfigChanged();
             }
         };
         prefs.addListener(prefListener,
                 FIXED_LANDSCAPE_MODE,
                 ENABLE_TWOLINE_ALLAPPS_TOGGLE,
                 WORKSPACE_ITEMS_LABEL_HIDDEN,
+                ALLAPPS_THEMED_ICONS,
+                SHOW_DRAWER_LABELS,
                 SHOW_QSB_ON_HOMESCREEN);
         lifeCycle.addCloseable(() -> prefs.removeListener(prefListener,
                 FIXED_LANDSCAPE_MODE,
                 ENABLE_TWOLINE_ALLAPPS_TOGGLE,
                 WORKSPACE_ITEMS_LABEL_HIDDEN,
+                ALLAPPS_THEMED_ICONS,
+                SHOW_DRAWER_LABELS,
                 SHOW_QSB_ON_HOMESCREEN));
 
         SimpleBroadcastReceiver localeReceiver = new SimpleBroadcastReceiver(context,
@@ -308,7 +317,9 @@ public class InvariantDeviceProfile {
     private void initGridForDisplayOption(
             LauncherDisplayInfo displayInfo, DisplayOption displayOption) {
         Context context = displayInfo.context;
+        // Hidden labels don't need room for a second line
         enableTwoLinesInAllApps = isTwoLinesInAllAppsSupported(context)
+                && mPrefs.get(SHOW_DRAWER_LABELS)
                 && mPrefs.get(ENABLE_TWOLINE_ALLAPPS_TOGGLE);
         enableTwoLinesOnWorkspace = !(com.android.systemui.shared.Flags.workspaceItemsLabelHidden()
                 && mPrefs.get(WORKSPACE_ITEMS_LABEL_HIDDEN))

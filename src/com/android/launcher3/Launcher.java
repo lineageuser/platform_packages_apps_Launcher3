@@ -1131,6 +1131,8 @@ public class Launcher extends StatefulActivity<LauncherState>
             getAppsView().reset(false /* animate */, true /* clearScrim */);
             getAllAppsExitEvent().ifPresent(getStatsLogManager().logger()::log);
             mAllAppsSessionLogId = null;
+        } else if (ALL_APPS.equals(state) && LauncherPrefs.DRAWER_OPEN_KEYBOARD.get(this)) {
+            getAppsView().getSearchUiManager().focusSearchField();
         }
         setTitle(state);
     }

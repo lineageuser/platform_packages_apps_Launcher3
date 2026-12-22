@@ -42,6 +42,11 @@ public interface SearchUiManager {
     void resetSearch();
 
     /**
+     * Notifies the search manager to focus the search field and open the keyboard.
+     */
+    default void focusSearchField() {}
+
+    /**
      * Returns whether or not the search query is empty.
      */
     boolean isSearchQueryEmpty();

@@ -79,6 +79,9 @@ public class SettingsCache extends ContentObserver {
     /** Hidden field {@link Settings.System#TOUCHPAD_NATURAL_SCROLLING}. */
     public static final Uri TOUCHPAD_NATURAL_SCROLLING = Settings.System.getUriFor(
             "touchpad_natural_scrolling");
+    /** Hidden field Settings.System.NAVIGATION_BAR_HINT, whether the gesture bar is shown. */
+    public static final Uri NAVIGATION_BAR_HINT_URI =
+            Settings.System.getUriFor("navigation_bar_hint");
 
     private static final String SYSTEM_URI_PREFIX = Settings.System.CONTENT_URI.toString();
     private static final String GLOBAL_URI_PREFIX = Settings.Global.CONTENT_URI.toString();

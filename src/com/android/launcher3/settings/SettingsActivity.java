@@ -51,11 +51,13 @@ import androidx.preference.PreferenceFragmentCompat.OnPreferenceStartScreenCallb
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroup.PreferencePositionCallback;
 import androidx.preference.PreferenceScreen;
+import androidx.preference.TwoStatePreference;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.launcher3.Flags;
 import com.android.launcher3.InvariantDeviceProfile;
 import com.android.launcher3.LauncherFiles;
+import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.dagger.LauncherComponentProvider;
@@ -91,6 +93,10 @@ public class SettingsActivity extends FragmentActivity
     public static final String KEY_SEARCH_PROVIDER = "pref_search_provider";
     public static final String KEY_CUSTOMIZE_SEARCH = "pref_customize_search_bar";
     public static final String KEY_TRUST_APPS = "pref_trust_apps";
+    private static final String GOOGLE_APP_PACKAGE =
+            "com.google.android.googlequicksearchbox";
+    private static final String KEY_EDGE_SIDEBAR = "pref_edge_sidebar";
+    private static final String SECURE_EDGE_SIDEBAR = "lineage_sidebar_enabled";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -379,6 +385,31 @@ public class SettingsActivity extends FragmentActivity
                         });
                         return true;
                     });
+                    return true;
+                case "pref_enable_minus_one":
+                    return getContext().getPackageManager()
+                            .getLaunchIntentForPackage(GOOGLE_APP_PACKAGE) != null;
+                case "pref_desktop_show_labels":
+                    // Same setting as the label toggle of the wallpaper and style app
+                    if (preference instanceof TwoStatePreference) {
+                        ((TwoStatePreference) preference).setChecked(
+                                !LauncherPrefs.WORKSPACE_ITEMS_LABEL_HIDDEN.get(getContext()));
+                    }
+                    preference.setOnPreferenceChangeListener((pref, newValue) -> {
+                        LauncherPrefs.get(getContext()).put(
+                                LauncherPrefs.WORKSPACE_ITEMS_LABEL_HIDDEN, !(boolean) newValue);
+                        return true;
+                    });
+                    return true;
+                case KEY_EDGE_SIDEBAR:
+                    // Stored in Settings.Secure, read by the SystemUI edge sidebar
+                    if (preference instanceof TwoStatePreference) {
+                        ((TwoStatePreference) preference).setChecked(Settings.Secure.getInt(
+                                getContext().getContentResolver(), SECURE_EDGE_SIDEBAR, 0) == 1);
+                    }
+                    preference.setOnPreferenceChangeListener((pref, newValue) ->
+                            Settings.Secure.putInt(getContext().getContentResolver(),
+                                    SECURE_EDGE_SIDEBAR, (boolean) newValue ? 1 : 0));
                     return true;
                 case "pref_recents_style":
                     // The styles only apply to the phone carousel, not to the tablet grid

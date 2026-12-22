@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Russian translations of strings that have none upstream -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="storage_scopes_drop_target_label">Области хранилища</string>
+    <string name="contact_scopes_label">Области контактов</string>
+</resources>

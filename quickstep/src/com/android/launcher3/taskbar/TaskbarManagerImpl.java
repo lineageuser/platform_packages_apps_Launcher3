@@ -429,6 +429,12 @@ public class TaskbarManagerImpl {
                 v -> onSettingChanged(v, TaskbarActivityContext::isInKidsMode));
         cleanupTasks.addCloseable(getTaskbarUiThread(), navBarKidsModeSafeCloseable);
 
+        var navbarHintSafeCloseable = settingsCache.getListenableRef(
+                SettingsCache.NAVIGATION_BAR_HINT_URI).forEach(
+                getTaskbarUiThread(),
+                v -> onSettingChanged(v, TaskbarActivityContext::isNavbarHintEnabled));
+        cleanupTasks.addCloseable(getTaskbarUiThread(), navbarHintSafeCloseable);
+
         SimpleBroadcastReceiver shutdownReceiver = new SimpleBroadcastReceiver(
                 mBaseContext,
                 UI_HELPER_EXECUTOR,

@@ -301,6 +301,7 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
     private final boolean mIsSafeModeEnabled;
     private final boolean mIsUserSetupComplete;
     private final boolean mIsNavBarKidsMode;
+    private final boolean mIsNavbarHintEnabled;
 
     private boolean mIsDestroyed = false;
 
@@ -370,6 +371,7 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
         SettingsCache settingsCache = SettingsCache.INSTANCE.get(this);
         mIsUserSetupComplete = settingsCache.getValue(URI_USER_SETUP_COMPLETE);
         mIsNavBarKidsMode = settingsCache.getValue(URI_NAV_BAR_KIDS_MODE);
+        mIsNavbarHintEnabled = settingsCache.getValue(SettingsCache.NAVIGATION_BAR_HINT_URI);
         mBubbleFeatureConfig =
                 new BubbleFeatureConfigImpl(mWindowContext, getDesktopState(mWindowContext));
 
@@ -1786,6 +1788,9 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
         Resources resources = getResources();
 
         if (isPhoneMode()) {
+            if (isGestureNav() && !mIsNavbarHintEnabled) {
+                return 0;
+            }
             return isThreeButtonNav() ?
                     resources.getDimensionPixelSize(R.dimen.taskbar_phone_size) :
                     resources.getDimensionPixelSize(R.dimen.taskbar_stashed_size);
@@ -2877,6 +2882,10 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
         return isThreeButtonNav()
                 && Settings.Secure.getInt(getContentResolver(), SIMPLE_VIEW_SETTINGS_KEY, 0)
                 > 0;
+    }
+
+    public boolean isNavbarHintEnabled() {
+        return mIsNavbarHintEnabled;
     }
 
     public boolean isNavBarKidsModeActive() {

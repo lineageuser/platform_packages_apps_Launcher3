@@ -17,11 +17,102 @@
         launcher:logIdOff="614"
         launcher:logIdOn="613" />
     <SwitchPreference
+        android:defaultValue="false"
+        android:key="pref_drawer_open_keyboard"
+        android:persistent="true"
+        android:summary="@string/drawer_open_keyboard_summary"
+        android:title="@string/drawer_open_keyboard_title" />
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="pref_allapps_themed_icons"
+        android:persistent="true"
+        android:summary="@string/pref_themed_icons_summary"
+        android:title="@string/pref_themed_icons_title" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pref_desktop_show_labels"
+        android:persistent="false"
+        android:title="@string/desktop_show_labels" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pref_drawer_show_labels"
+        android:persistent="true"
+        android:title="@string/drawer_show_labels" />
+    <SwitchPreference
         android:defaultValue="@bool/apps_list_pref_two_lines_toggle"
         android:key="pref_enable_two_line_toggle"
         android:persistent="true"
         android:summary="@string/two_line_labels_summary"
         android:title="@string/two_line_labels" />
+    <ListPreference
+        android:defaultValue="2"
+        android:entries="@array/pref_recents_style_entries"
+        android:entryValues="@array/pref_recents_style_values"
+        android:key="pref_recents_style"
+        android:persistent="true"
+        android:summary="%s"
+        android:title="@string/pref_recents_style_title" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pref_icon_press_anim"
+        android:persistent="true"
+        android:summary="@string/pref_icon_press_anim_summary"
+        android:title="@string/pref_icon_press_anim_title" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pref_app_spring_anim"
+        android:persistent="true"
+        android:summary="@string/pref_app_spring_anim_summary"
+        android:title="@string/pref_app_spring_anim_title" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pref_recents_spring_anim"
+        android:persistent="true"
+        android:summary="@string/pref_recents_spring_anim_summary"
+        android:title="@string/pref_recents_spring_anim_title" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pref_clear_all_wave"
+        android:persistent="true"
+        android:summary="@string/pref_clear_all_wave_summary"
+        android:title="@string/pref_clear_all_wave_title" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pref_recents_ram_info"
+        android:persistent="true"
+        android:summary="@string/pref_recents_ram_info_summary"
+        android:title="@string/pref_recents_ram_info_title" />
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="pref_edge_sidebar"
+        android:persistent="false"
+        android:summary="@string/pref_edge_sidebar_summary"
+        android:title="@string/pref_edge_sidebar_title" />
+    <PreferenceScreen
+        android:key="home_search_bar_settings"
+        android:persistent="false"
+        android:title="@string/search_bar_settings" >
+        <PreferenceScreen
+            android:key="pref_search_provider"
+            android:persistent="false"
+            android:title="@string/search_provider_title" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="pref_show_qsb_on_homescreen"
+            android:persistent="true"
+            android:summary="@string/subtitle_show_search_bar"
+            android:title="@string/title_show_search_bar" />
+        <PreferenceScreen
+            android:key="pref_customize_search_bar"
+            android:persistent="false"
+            android:title="@string/search_bar_customize" />
+    </PreferenceScreen>
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="pref_enable_minus_one"
+        android:persistent="true"
+        android:summary="@string/msg_minus_one_on_left"
+        android:title="@string/title_show_google_app" />
     <Preference
         android:key="pref_trust_apps"
         android:persistent="false"

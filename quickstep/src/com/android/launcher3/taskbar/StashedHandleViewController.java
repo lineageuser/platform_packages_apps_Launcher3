@@ -150,7 +150,8 @@ public class StashedHandleViewController implements TaskbarControllers.LoggableT
                     .getDimensionPixelSize(R.dimen.taskbar_stashed_handle_width);
         }
         int taskbarBottomMargin = deviceProfile.getTaskbarProfile().getBottomMargin();
-        mStashedHandleView.getLayoutParams().height = mTaskbarSize + taskbarBottomMargin;
+        mStashedHandleView.getLayoutParams().height = activity.isNavbarHintEnabled()
+                ? mTaskbarSize + taskbarBottomMargin : 0;
 
         mTaskbarStashedHandleAlpha.get(ALPHA_INDEX_STASHED).setValue(
                 activity.isPhoneGestureNavMode() ? 1 : 0);

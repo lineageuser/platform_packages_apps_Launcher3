@@ -177,6 +177,11 @@ public class AppsSearchContainerLayout extends ExtendedEditText
     }
 
     @Override
+    public void focusSearchField() {
+        mSearchBarController.focusSearchField();
+    }
+
+    @Override
     public void resetSearch() {
         // The doc comment for this method in SearchUiManager says this should close any active
         // search session.

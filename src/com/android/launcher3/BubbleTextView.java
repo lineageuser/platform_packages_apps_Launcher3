@@ -32,6 +32,8 @@ import static com.android.launcher3.graphics.PreloadIconDelegate.hasPendingAnima
 import static com.android.launcher3.graphics.PreloadIconDelegate.newPendingIcon;
 import static com.android.launcher3.icons.BitmapInfo.FLAG_NO_BADGE;
 import static com.android.launcher3.icons.BitmapInfo.FLAG_SKIP_USER_BADGE;
+import static com.android.launcher3.LauncherPrefs.ALLAPPS_THEMED_ICONS;
+import static com.android.launcher3.LauncherPrefs.SHOW_DRAWER_LABELS;
 import static com.android.launcher3.icons.BitmapInfo.FLAG_THEMED;
 import static com.android.launcher3.icons.GraphicsUtils.setColorAlphaBound;
 import static com.android.launcher3.icons.IconNormalizer.ICON_VISIBLE_AREA_FACTOR;
@@ -294,6 +296,10 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
 
     @Nullable private Boolean mThemeIconsOverride;
 
+    // App drawer settings, not used by the other displays
+    private boolean mShowLabel = true;
+    private boolean mThemeAllAppsIcons = false;
+
     private CancellableTask mIconLoadRequest;
 
     private boolean mHighResUpdateInProgress = false;
@@ -337,6 +343,8 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
             setCompoundDrawablePadding(
                     mDeviceProfile.getAllAppsProfile().getIconDrawablePaddingPx());
             defaultIconSize = mDeviceProfile.getAllAppsProfile().getIconSizePx();
+            mShowLabel = SHOW_DRAWER_LABELS.get(context);
+            mThemeAllAppsIcons = ALLAPPS_THEMED_ICONS.get(context);
         } else if (mDisplay == DISPLAY_FOLDER) {
             setTextSize(TypedValue.COMPLEX_UNIT_PX,
                     mDeviceProfile.getFolderProfile().getChildTextSizePx());
@@ -702,7 +710,9 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
             return mThemeIconsOverride;
         }
         return mDisplay == DISPLAY_WORKSPACE || mDisplay == DISPLAY_FOLDER
-                || mDisplay == DISPLAY_TASKBAR;
+                || mDisplay == DISPLAY_TASKBAR
+                // Only set for the displays of the app drawer
+                || mThemeAllAppsIcons;
     }
 
     /**
@@ -773,7 +783,7 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
 
     private void applyLabel(@Nullable CharSequence label, @Nullable CharSequence contentDescription,
             boolean isTextWithArchivingIcon, boolean isItemDisabled) {
-        if (label != null) {
+        if (mShowLabel && label != null) {
             mLastOriginalText = label;
             mLastModifiedText = mLastOriginalText;
             mBreakPointsIntArray = StringMatcherUtility.getListOfBreakpoints(label, MATCHER);

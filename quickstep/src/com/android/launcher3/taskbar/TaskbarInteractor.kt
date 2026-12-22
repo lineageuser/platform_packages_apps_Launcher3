@@ -194,7 +194,8 @@ class TaskbarInteractor(private val taskbarUIController: TaskbarUIController) {
     @AnyThread
     fun postOnRootViewDraw(callback: Runnable, callbackExecutor: Executor): Boolean {
         val rootView = taskbarUIController.rootView
-        return if (rootView != null) {
+        // Nothing is drawn, and there is nothing to wait for, if the gesture bar is hidden
+        return if (rootView != null && rootView.height != 0) {
             getTaskbarUiThread().execute {
                 ViewUtils.postFrameDrawn(rootView) { callbackExecutor.execute(callback) }
             }

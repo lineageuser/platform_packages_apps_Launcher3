@@ -23,6 +23,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import com.android.launcher3.DeviceProfile;
+import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.R;
 import com.android.launcher3.model.data.FolderInfo;
 import com.android.launcher3.views.ActivityContext;
@@ -47,7 +48,14 @@ public class DrawerFolderIcon extends FolderIcon {
         folder.setFolderIcon(icon);
         folder.bind(folderInfo);
         icon.setFolder(folder);
+        icon.setTextVisible(true);
         return icon;
+    }
+
+    @Override
+    public void setTextVisible(boolean visible) {
+        // Follows the labels of the apps
+        super.setTextVisible(visible && LauncherPrefs.SHOW_DRAWER_LABELS.get(getContext()));
     }
 
     @Override

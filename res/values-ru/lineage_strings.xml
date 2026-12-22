@@ -14,9 +14,9 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="trust_apps_manager_name">Скрытые и защищенные приложения</string>
-    <string name="trust_apps_auth_manager">Разблокируйте, для управления скрытыми и защищенными приложениями</string>
-    <string name="trust_apps_auth_open_app">Авторизуйтесь, для открытия %1$s</string>
+    <string name="trust_apps_manager_name">Скрытые и защищённые приложения</string>
+    <string name="trust_apps_auth_manager">Разблокируйте, чтобы управлять скрытыми и защищёнными приложениями</string>
+    <string name="trust_apps_auth_open_app">Подтвердите личность, чтобы открыть %1$s</string>
     <string name="trust_apps_loading">Загрузка\u2026</string>
     <string name="trust_apps_no_lock_error">Пожалуйста, установите блокировку экрана для ограничения доступа к приложениям</string>
     <string name="trust_apps_help">Помощь</string>
@@ -26,18 +26,18 @@
     <string name="trust_apps_relock_30_seconds">Через 30 секунд</string>
     <string name="trust_apps_relock_1_minute">Через 1 минуту</string>
     <string name="trust_apps_info_hidden">Скрытые приложения и их виджеты не отображаются в меню приложений</string>
-    <string name="trust_apps_info_protected">Для открытия защищенных приложений всегда требуется аутентификация, их уведомления скрываются, а в недавних приложениях они показываются заблокированными</string>
+    <string name="trust_apps_info_protected">Для открытия защищённых приложений всегда нужна разблокировка, их уведомления скрываются, а среди недавних приложений они показываются заблокированными</string>
     <string name="settings_lock_layout_title">Блокировка макета</string>
-    <string name="settings_lock_layout_summary_on">Иконки и виджеты не могут быть добавлены, удалены и перемещены на главный экран</string>
-    <string name="settings_lock_layout_summary_off">Иконки и виджеты могут быть добавлены, удалены и перемещены на главный экран</string>
+    <string name="settings_lock_layout_summary_on">Значки и виджеты нельзя добавлять, удалять и перемещать на главном экране</string>
+    <string name="settings_lock_layout_summary_off">Значки и виджеты можно добавлять, удалять и перемещать на главном экране</string>
     <string name="settings_edit_widgets_error">Невозможно добавить виджеты на главный экран</string>
     <string name="unlock_layout_button_text">Разблокировать макет</string>
     <string name="rename_app">Изменить</string>
     <string name="reset_app_title">Сбросить название</string>
     <string name="hide_app">Скрыть</string>
-    <string name="hide_app_done">Приложение скрыто. Вернуть его можно в разделе «Скрытые и защищенные приложения»</string>
+    <string name="hide_app_done">Приложение скрыто. Вернуть его можно в разделе «Скрытые и защищённые приложения»</string>
     <string name="edit_app_dialog_title">Изменение ярлыка</string>
-    <string name="edit_app_dialog_label">Метка приложения</string>
+    <string name="edit_app_dialog_label">Название</string>
     <string name="edit_folder_dialog_title">Изменение папки</string>
     <string name="edit_folder_dialog_label">Название папки</string>
     <string name="edit_dialog_done">Готово</string>
@@ -48,13 +48,14 @@
     <string name="drawer_folder_delete">Удалить папку</string>
     <string name="drawer_folder_back">Назад</string>
     <string name="pref_recents_style_title">Стиль недавних приложений</string>
+    <string name="pref_recents_style_aosp">Обычный</string>
     <string name="pref_recents_style_carousel">Карусель</string>
     <string name="pref_icon_press_anim_title">Анимация нажатия на значки</string>
     <string name="pref_icon_press_anim_summary">Значки слегка сжимаются при касании и пружинят обратно</string>
     <string name="pref_app_spring_anim_title">Пружинные анимации приложений</string>
     <string name="pref_app_spring_anim_summary">Приложения раскрываются из значка по пружинной кривой, а при закрытии значок подпрыгивает</string>
     <string name="pref_recents_spring_anim_title">Пружинные анимации недавних приложений</string>
-    <string name="pref_recents_spring_anim_summary">Карточки плавно поднимаются при открытии с рабочего стола и мягче останавливаются после прокрутки. Только для стиля «Default»</string>
+    <string name="pref_recents_spring_anim_summary">Карточки плавно поднимаются при открытии с рабочего стола и мягче останавливаются после прокрутки. Только для стиля «Обычный»</string>
     <string name="pref_recents_ram_info_title">Память в недавних</string>
     <string name="pref_recents_ram_info_summary">Показывать свободную память под кнопками недавних и сколько освобождено после «Очистить всё»</string>
     <string name="recents_ram_info">Свободно <xliff:g id="free">%1$s</xliff:g> ГБ из <xliff:g id="total">%2$s</xliff:g> ГБ</string>
@@ -64,4 +65,14 @@
     <string name="pref_clear_all_wave_summary">Карточки недавних приложений улетают по очереди при очистке</string>
     <string name="two_line_labels">Подписи значков в две строки</string>
     <string name="two_line_labels_summary">Переносить длинные названия приложений на вторую строку на рабочем столе и в меню</string>
+    <string name="pref_edge_sidebar_title">Боковая панель</string>
+    <string name="pref_edge_sidebar_summary">Тонкая ручка на левом краю: свайп вправо открывает ярлыки приложений. На планшетах приложения открываются в мини-окнах</string>
+    <string name="drawer_open_keyboard_title">Сразу открывать поиск</string>
+    <string name="drawer_open_keyboard_summary">Показывать клавиатуру при открытии меню приложений</string>
+    <string name="pref_themed_icons_title">Тематические значки в меню приложений</string>
+    <string name="pref_themed_icons_summary">Оформлять значки так же, как на главном экране</string>
+    <string name="desktop_show_labels">Отображать подписи значков на рабочем столе</string>
+    <string name="drawer_show_labels">Отображать подписи значков в меню</string>
+    <string name="title_show_google_app">Лента Google</string>
+    <string name="msg_minus_one_on_left">Открывать по свайпу вправо с главного экрана</string>
 </resources>

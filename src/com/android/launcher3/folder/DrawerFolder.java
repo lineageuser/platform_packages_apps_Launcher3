@@ -31,6 +31,7 @@ import android.widget.ImageButton;
 import com.android.launcher3.BubbleTextView;
 import com.android.launcher3.DropTarget.DragObject;
 import com.android.launcher3.Launcher;
+import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.R;
 import com.android.launcher3.allapps.DrawerFolderDialogs;
 import com.android.launcher3.dragndrop.DragController;
@@ -132,8 +133,8 @@ public class DrawerFolder extends Folder {
 
     @Override
     void prepareItemView(BubbleTextView icon) {
-        // Not themed, like the apps of the drawer, unlike the home screen
-        icon.setThemeIconsOverride(false);
+        // Follows the setting of the app drawer, unlike the home screen
+        icon.setThemeIconsOverride(LauncherPrefs.ALLAPPS_THEMED_ICONS.get(getContext()));
     }
 
     @Override
