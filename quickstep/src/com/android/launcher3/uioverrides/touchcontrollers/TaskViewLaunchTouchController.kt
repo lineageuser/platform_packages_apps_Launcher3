@@ -17,14 +17,12 @@
 package com.android.launcher3.uioverrides.touchcontrollers
 
 import android.content.Context
-import android.view.MotionEvent
-import android.animation.Animator
-import android.animation.AnimatorListenerAdapter
-import android.animation.ValueAnimator
 import android.view.HapticFeedbackConstants
-import com.android.app.animation.Interpolators.EMPHASIZED_DECELERATE
+import android.view.MotionEvent
+import androidx.dynamicanimation.animation.FloatValueHolder
+import androidx.dynamicanimation.animation.SpringAnimation
+import androidx.dynamicanimation.animation.SpringForce
 import com.android.launcher3.Utilities.EDGE_NAV_BAR
-import com.android.launcher3.Utilities.boundToRange
 import com.android.launcher3.Utilities.debugLog
 import com.android.launcher3.Utilities.isRtl
 import com.android.launcher3.anim.AnimatorPlaybackController
@@ -35,6 +33,8 @@ import com.android.quickstep.views.RecentsView
 import com.android.quickstep.views.RecentsViewContainer
 import com.android.quickstep.views.TaskView
 import java.util.function.Consumer
+import kotlin.math.exp
+import kotlin.math.ln
 
 /** Touch controller which handles pulling task view cards down to lock them in recents. */
 class TaskViewLaunchTouchController<CONTAINER>
@@ -123,28 +123,37 @@ constructor(
 
     // Pulling a card down locks / unlocks its app in recents instead of launching it.
     private var lockThreshold = 0f
+    private var maxTranslation = 0f
+    // Finger travel the card was already pulled by when it was caught on its way back
+    private var initialPull = 0f
     private var lockArmed = false
-    private var returnAnimator: ValueAnimator? = null
+    private var returnSpring: SpringAnimation? = null
+    private var returningTask: TaskView? = null
 
     override fun onDragStart(start: Boolean, startDisplacement: Float) {
         val taskBeingDragged = taskBeingDragged ?: return
         debugLog(TAG, "Handling lock drag.")
-        returnAnimator?.cancel()
+        // Another card still on its way back goes on
+        if (returningTask === taskBeingDragged) returnSpring?.cancel()
         isDragging = true
         lockArmed = false
-        lockThreshold =
-            recentsView.pagedOrientationHandler.getSecondaryDimension(taskBeingDragged).toFloat() *
-                LOCK_THRESHOLD_FRACTION
+        val height =
+            recentsView.pagedOrientationHandler.getSecondaryDimension(taskBeingDragged).toFloat()
+        lockThreshold = height * LOCK_THRESHOLD_FRACTION
+        maxTranslation = maxOf(1f, height * MAX_TRANSLATION_FRACTION)
+        val current =
+            taskBeingDragged.secondaryDismissTranslationProperty.get(taskBeingDragged) *
+                verticalFactor
+        initialPull = translationToPull(current)
+        taskBeingDragged.translationZ = taskBeingDragged.styleTranslationZ + TaskView.DISMISS_Z_LIFT
     }
 
     override fun onDrag(displacement: Float): Boolean {
         val taskBeingDragged = taskBeingDragged ?: return true
-        val pull = maxOf(0f, displacement * verticalFactor)
-        // Rubber band: the card follows the finger less and less.
-        val maxPull = lockThreshold / RESISTANCE * 1.5f
-        val translation = boundToRange(pull, 0f, maxPull) * RESISTANCE
-        setPullTranslation(taskBeingDragged, translation * verticalFactor)
-        val armed = translation >= lockThreshold * RESISTANCE
+        val pull = maxOf(0f, displacement * verticalFactor + initialPull)
+        setPullTranslation(taskBeingDragged, pullToTranslation(pull) * verticalFactor)
+        // Disarms a bit higher than it arms, so a still finger doesn't toggle it back and forth
+        val armed = pull >= if (lockArmed) lockThreshold * DISARM_FRACTION else lockThreshold
         if (armed != lockArmed) {
             lockArmed = armed
             taskBeingDragged.performHapticFeedback(
@@ -156,30 +165,44 @@ constructor(
     }
 
     override fun onDragEnd(velocity: Float) {
-        val taskBeingDragged = taskBeingDragged ?: return clearState()
+        val task = taskBeingDragged ?: return clearState()
         if (lockArmed) {
-            RecentsLockedTasks.toggle(container, taskBeingDragged)
-            taskBeingDragged.refreshLockState()
+            RecentsLockedTasks.toggle(container, task)
+            task.refreshLockState()
         }
-        val from =
-            taskBeingDragged.secondaryDismissTranslationProperty.get(taskBeingDragged)
-        returnAnimator =
-            ValueAnimator.ofFloat(from, 0f).apply {
-                duration = RETURN_DURATION
-                interpolator = EMPHASIZED_DECELERATE
-                addUpdateListener {
-                    setPullTranslation(taskBeingDragged, it.animatedValue as Float)
-                }
-                addListener(
-                    object : AnimatorListenerAdapter() {
-                        override fun onAnimationEnd(animation: Animator) {
-                            returnAnimator = null
-                        }
-                    }
-                )
-                start()
+        val from = task.secondaryDismissTranslationProperty.get(task)
+        // The card moves slower than the finger the further it is pulled
+        val slope = (1f - from * verticalFactor / maxTranslation).coerceIn(0f, 1f)
+        val animation =
+            SpringAnimation(FloatValueHolder(from)).apply {
+                spring =
+                    SpringForce(0f).setStiffness(RETURN_STIFFNESS).setDampingRatio(RETURN_DAMPING)
+                // The detector reports px/ms
+                setStartVelocity(velocity * 1000f * slope)
+                addUpdateListener { _, value, _ -> setPullTranslation(task, value) }
             }
+        animation.addEndListener { _, _, _, _ ->
+            if (returnSpring === animation) {
+                returnSpring = null
+                returningTask = null
+            }
+            // Not when the card was caught again
+            if (taskBeingDragged !== task || !isDragging) {
+                task.translationZ = task.styleTranslationZ
+            }
+        }
+        returnSpring = animation
+        returningTask = task
+        animation.start()
         clearState()
+    }
+
+    /** Rubber band: the card sticks to the finger at first, then follows it less and less. */
+    private fun pullToTranslation(pull: Float) = maxTranslation * (1f - exp(-pull / maxTranslation))
+
+    private fun translationToPull(translation: Float): Float {
+        val fraction = (translation / maxTranslation).coerceIn(0f, 0.99f)
+        return -maxTranslation * ln(1f - fraction)
     }
 
     /** Moves the card, and the live app surface with it when the card is a live tile. */
@@ -204,7 +227,9 @@ constructor(
     companion object {
         private const val TAG = "TaskViewLaunchTouchController"
         private const val LOCK_THRESHOLD_FRACTION: Float = 0.25f
-        private const val RESISTANCE: Float = 0.4f
-        private const val RETURN_DURATION: Long = 300
+        private const val DISARM_FRACTION: Float = 0.85f
+        private const val MAX_TRANSLATION_FRACTION: Float = 0.25f
+        private const val RETURN_STIFFNESS: Float = 500f
+        private const val RETURN_DAMPING: Float = 0.9f
     }
 }
