@@ -37,6 +37,7 @@
         <item name="focusRingsInnerStrokeColor">@android:color/white</item>
         <item name="focusRingsOuterStrokeWidth">2dp</item>
         <item name="focusRingsInnerStrokeWidth">3dp</item>
+        <item name="alertDialogTheme">@style/HomeSettings.AlertDialogTheme</item>
     </style>
 
     <style name="HomeSettings.PreferenceTheme" parent="@style/PreferenceThemeOverlay">

@@ -191,6 +191,23 @@
         <item name="focusRingsInnerStrokeColor">@android:color/white</item>
         <item name="focusRingsOuterStrokeWidth">2dp</item>
         <item name="focusRingsInnerStrokeWidth">3dp</item>
+        <item name="alertDialogTheme">@style/HomeSettings.AlertDialogTheme</item>
+    </style>
+
+    <!--
+    Dialogs of the settings (ListPreference) are AppCompat ones and need an AppCompat theme: the
+    device default one has no layout for their list items.
+    -->
+    <style name="HomeSettings.AlertDialogTheme" parent="@style/Theme.MaterialComponents.DayNight.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/home_settings_dialog_background</item>
+        <item name="android:textColorPrimary">@color/materialColorOnSurface</item>
+        <item name="android:textColorSecondary">@color/materialColorOnSurfaceVariant</item>
+        <item name="textColorAlertDialogListItem">@color/materialColorOnSurface</item>
+        <item name="colorPrimary">@color/materialColorPrimary</item>
+        <item name="colorSecondary">@color/materialColorPrimary</item>
+        <item name="colorAccent">@color/materialColorPrimary</item>
+        <item name="colorControlNormal">@color/materialColorOnSurfaceVariant</item>
+        <item name="colorControlActivated">@color/materialColorPrimary</item>
     </style>
 
     <style name="HomeSettings.PreferenceTheme" parent="@style/PreferenceThemeOverlay.v14.Material">
