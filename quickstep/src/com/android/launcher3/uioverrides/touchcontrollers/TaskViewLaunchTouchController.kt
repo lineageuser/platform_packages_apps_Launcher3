@@ -127,14 +127,14 @@ constructor(
     // Finger travel the card was already pulled by when it was caught on its way back
     private var initialPull = 0f
     private var lockArmed = false
-    private var returnSpring: SpringAnimation? = null
-    private var returningTask: TaskView? = null
+    // Several cards may be on their way back at once
+    private val returnSprings = mutableMapOf<TaskView, SpringAnimation>()
 
     override fun onDragStart(start: Boolean, startDisplacement: Float) {
         val taskBeingDragged = taskBeingDragged ?: return
         debugLog(TAG, "Handling lock drag.")
         // Another card still on its way back goes on
-        if (returningTask === taskBeingDragged) returnSpring?.cancel()
+        returnSprings[taskBeingDragged]?.cancel()
         isDragging = true
         lockArmed = false
         val height =
@@ -179,20 +179,29 @@ constructor(
                     SpringForce(0f).setStiffness(RETURN_STIFFNESS).setDampingRatio(RETURN_DAMPING)
                 // The detector reports px/ms
                 setStartVelocity(velocity * 1000f * slope)
-                addUpdateListener { _, value, _ -> setPullTranslation(task, value) }
             }
+        // What the card was last moved to by the spring
+        var lastValue = from
+        animation.addUpdateListener { spring, value, _ ->
+            // The card was reset or recycled meanwhile, moving it on would displace another state
+            if (task.secondaryDismissTranslationProperty.get(task) != lastValue) {
+                spring.cancel()
+            } else if (!task.isAttachedToWindow) {
+                task.secondaryDismissTranslationProperty.setValue(task, 0f)
+                spring.cancel()
+            } else {
+                setPullTranslation(task, value)
+                lastValue = value
+            }
+        }
         animation.addEndListener { _, _, _, _ ->
-            if (returnSpring === animation) {
-                returnSpring = null
-                returningTask = null
-            }
+            if (returnSprings[task] === animation) returnSprings.remove(task)
             // Not when the card was caught again
             if (taskBeingDragged !== task || !isDragging) {
                 task.translationZ = task.styleTranslationZ
             }
         }
-        returnSpring = animation
-        returningTask = task
+        returnSprings.put(task, animation)?.cancel()
         animation.start()
         clearState()
     }
@@ -214,6 +223,10 @@ constructor(
             }
             recentsView.redrawLiveTile()
         }
+    }
+
+    override fun onTouchControllerDestroyed() {
+        returnSprings.values.toList().forEach { it.cancel() }
     }
 
     private fun clearState() {
