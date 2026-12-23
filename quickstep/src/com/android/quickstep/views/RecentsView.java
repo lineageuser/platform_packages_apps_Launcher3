@@ -1555,7 +1555,10 @@ public abstract class RecentsView<
     protected void onPageBeginTransition() {
         super.onPageBeginTransition();
         if (!mContainer.getDeviceProfile().getDeviceProperties().isLargeScreen()) {
-            mActionsView.updateDisabledFlags(OverviewActionsView.DISABLED_SCROLLING, true);
+            // The buttons would blink when the stack settles right after they faded in
+            if (!mStackEntrySnap) {
+                mActionsView.updateDisabledFlags(OverviewActionsView.DISABLED_SCROLLING, true);
+            }
         }
         if (toRecentsState(getStateManager().getState()) == RecentsState.DEFAULT) {
             InteractionJankMonitorWrapper.begin(/* view= */ this, Cuj.CUJ_RECENTS_SCROLLING);
@@ -4974,7 +4977,7 @@ public abstract class RecentsView<
 
     public void setEnableDrawingLiveTile(boolean enableDrawingLiveTile) {
         mEnableDrawingLiveTile = enableDrawingLiveTile;
-        if (enableDrawingLiveTile && mRecentsStyleSettled) {
+        if (mRecentsStyleSettled && (enableDrawingLiveTile || mPendingStyleStart != null)) {
             // The live tile can't follow the grid/stack transforms: use a screenshot instead.
             post(this::finishLiveTileForStyle);
         }
@@ -5958,6 +5961,19 @@ public abstract class RecentsView<
     private float mRecentsStyleProgress = 0f;
     private ValueAnimator mRecentsStyleAnimator;
     private boolean mRecentsStyleSettled;
+    // Settling animation of the style, waiting for the live tile to be handed over
+    private Runnable mPendingStyleStart;
+    // Set while the stack starts to scroll by itself, not by the user
+    private boolean mStackEntrySnap;
+
+    /**
+     * With delayHandoffRecentsTargets the live tile is handed over in onGestureAnimationEnd, after
+     * overview has settled. Animations started before that would be dropped.
+     */
+    private boolean isLiveTileHandoffPending() {
+        return delayHandoffRecentsTargets() && mRecentsAnimationController == null
+                && mCurrentGestureEndTarget == RECENTS;
+    }
 
     /** Called once overview has settled: finishes the live tile and fully applies the style. */
     public void animateRecentsStyleIn() {
@@ -5967,6 +5983,8 @@ public abstract class RecentsView<
             if (mRecentsAnimationController != null) {
                 switchToScreenshot(() -> finishRecentsAnimation(true /* toHome */,
                         false /* shouldPip */, this::applyRecentsStyle));
+            } else if (isLiveTileHandoffPending()) {
+                mPendingStyleStart = this::applyRecentsStyle;
             } else {
                 applyRecentsStyle();
             }
@@ -6003,7 +6021,9 @@ public abstract class RecentsView<
             if (frontIndex >= 0 && getCurrentPage() == frontIndex
                     && frontIndex + 1 < getChildCount()
                     && getChildAt(frontIndex + 1) instanceof TaskView) {
+                mStackEntrySnap = true;
                 snapToPage(frontIndex + 1);
+                mStackEntrySnap = false;
             }
             if (mRecentsStyleAnimator != null) mRecentsStyleAnimator.cancel();
             if (mRecentsStyleProgress >= 1f) {
@@ -6021,22 +6041,32 @@ public abstract class RecentsView<
             // The live tile follows the carousel position; replace it with a screenshot first.
             switchToScreenshot(() -> finishRecentsAnimation(true /* toHome */,
                     false /* shouldPip */, start));
+        } else if (isLiveTileHandoffPending()) {
+            mPendingStyleStart = start;
         } else {
             start.run();
         }
     }
 
     private void finishLiveTileForStyle() {
-        if (mRecentsStyleSettled && mRecentsAnimationController != null
-                && RecentsStyle.get(getContext()) != RecentsStyle.AOSP) {
+        Runnable start = mPendingStyleStart;
+        mPendingStyleStart = null;
+        if (!mRecentsStyleSettled || RecentsStyle.get(getContext()) == RecentsStyle.AOSP) return;
+        if (mRecentsAnimationController != null) {
             switchToScreenshot(() -> finishRecentsAnimation(true /* toHome */,
-                    false /* shouldPip */, null));
+                    false /* shouldPip */, () -> {
+                        // Not when recents was left meanwhile
+                        if (start != null && mRecentsStyleSettled) start.run();
+                    }));
+        } else if (start != null) {
+            start.run();
         }
     }
 
     /** Immediately returns the task views to the carousel layout. */
     public void resetRecentsStyle() {
         mRecentsStyleSettled = false;
+        mPendingStyleStart = null;
         if (mRecentsStyleAnimator != null) mRecentsStyleAnimator.cancel();
         setRecentsStyleProgress(0f);
     }
@@ -6066,6 +6096,7 @@ public abstract class RecentsView<
     /** Smoothly returns the task views to the carousel layout, e.g. while a task launches. */
     public void animateRecentsStyleOut() {
         mRecentsStyleSettled = false;
+        mPendingStyleStart = null;
         if (mRecentsStyleAnimator != null) mRecentsStyleAnimator.cancel();
         if (mRecentsStyleProgress <= 0f) return;
         mRecentsStyleAnimator = ValueAnimator.ofFloat(mRecentsStyleProgress, 0f);
