@@ -44,8 +44,10 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.SystemClock;
 import android.os.UserHandle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.HapticFeedbackConstants;
+import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.SoundEffectConstants;
 import android.view.View;
@@ -212,6 +214,18 @@ public class TaskbarNavButtonController implements TaskbarControllers.LoggableTa
             return false;
         }
 
+        if (performLongPressAction(buttonType)) {
+            return true;
+        }
+        if (!mScreenPinned && (buttonType == BUTTON_BACK || buttonType == BUTTON_RECENTS)) {
+            // Only used to unpin the screen, let the release count as a click
+            return false;
+        }
+        if (buttonType == BUTTON_HOME && mControllers != null
+                && !mControllers.getSharedState().assistantLongPressEnabled) {
+            return false;
+        }
+
         boolean playHapticAndSound = false;
 
         switch (buttonType) {
@@ -337,6 +351,54 @@ public class TaskbarNavButtonController implements TaskbarControllers.LoggableTa
             mHandler.removeCallbacks(mResetLongPress);
             resetScreenUnpin();
         }
+        return true;
+    }
+
+    /**
+     * Sends a long press of the button to the system if the settings have an action for it.
+     * PhoneWindowManager performs the action with haptic feedback.
+     */
+    private boolean performLongPressAction(@TaskbarButton int buttonType) {
+        if (mScreenPinned || mControllers == null) {
+            return false;
+        }
+        final String setting;
+        final int keyCode;
+        // Home keeps the action of the system with -1, the others do nothing with 0
+        final int defaultAction;
+        switch (buttonType) {
+            case BUTTON_BACK:
+                setting = "key_back_long_press_action";
+                keyCode = KeyEvent.KEYCODE_BACK;
+                defaultAction = 0;
+                break;
+            case BUTTON_HOME:
+                setting = "key_home_long_press_action";
+                keyCode = KeyEvent.KEYCODE_HOME;
+                defaultAction = -1;
+                break;
+            case BUTTON_RECENTS:
+                setting = "key_app_switch_long_press_action";
+                keyCode = KeyEvent.KEYCODE_APP_SWITCH;
+                defaultAction = 0;
+                break;
+            default:
+                return false;
+        }
+        if (Settings.System.getInt(
+                mControllers.getTaskbarActivityContext().getContentResolver(), setting,
+                defaultAction) == defaultAction) {
+            return false;
+        }
+        if (buttonType == BUTTON_BACK) {
+            // Drop the back gesture that has started, the release is ignored after this
+            sendBackKeyEvent(ACTION_UP, /* cancelled */ true);
+        }
+        long time = SystemClock.uptimeMillis();
+        KeyEvent keyEvent = new KeyEvent(time, time, ACTION_DOWN, keyCode, /* repeat */ 1,
+                /* metaState */ 0, KeyCharacterMap.VIRTUAL_KEYBOARD, /* scancode */ 0,
+                KeyEvent.FLAG_LONG_PRESS);
+        mSystemUiProxy.onBackEvent(keyEvent, mDisplayId);
         return true;
     }
 

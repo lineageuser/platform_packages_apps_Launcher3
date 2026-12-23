@@ -997,16 +997,14 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
 
         boolean isScreenPinningActive = (mState & FLAG_SCREEN_PINNING_ACTIVE) != 0;
         if (mHomeButton != null) {
-            boolean isHomeLongClickable = (mControllers.getSharedState() == null
-                    || mControllers.getSharedState().assistantLongPressEnabled)
-                    && !isScreenPinningActive;
-            mHomeButton.setLongClickable(isHomeLongClickable);
+            // TaskbarNavButtonController checks whether there is something to do
+            mHomeButton.setLongClickable(!isScreenPinningActive);
         }
         if (mBackButton != null) {
-            mBackButton.setLongClickable(isScreenPinningActive);
+            mBackButton.setLongClickable(true);
         }
         if (mRecentsButton != null) {
-            mRecentsButton.setLongClickable(isScreenPinningActive);
+            mRecentsButton.setLongClickable(true);
         }
     }
 
@@ -1174,6 +1172,7 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
             TaskbarNavButtonController navButtonController) {
         final RectF rect = new RectF();
         final AtomicBoolean hasSentDownEvent = new AtomicBoolean(false);
+        final AtomicBoolean longPressHandled = new AtomicBoolean(false);
         final Runnable longPressTimeout = () -> {
             navButtonController.sendBackKeyEvent(KeyEvent.ACTION_DOWN, /*cancelled*/ false);
             hasSentDownEvent.set(true);
@@ -1182,6 +1181,7 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
             int motionEventAction = event.getAction();
             if (motionEventAction == MotionEvent.ACTION_DOWN) {
                 hasSentDownEvent.set(false);
+                longPressHandled.set(false);
                 mHandler.postDelayed(longPressTimeout, PREDICTIVE_BACK_TIMEOUT_MS);
                 rect.set(0, 0, v.getWidth(), v.getHeight());
                 buttonView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY,
@@ -1196,6 +1196,9 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
                 return false;
             }
             mHandler.removeCallbacks(longPressTimeout);
+            if (longPressHandled.get()) {
+                return false;
+            }
             if (!hasSentDownEvent.get()) {
                 if (isCancelled) {
                     // if it is cancelled and ACTION_DOWN has not been sent yet, return early and
@@ -1212,7 +1215,12 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
             return false;
         });
         buttonView.setOnLongClickListener((view) ->  {
-            navButtonController.onButtonLongClick(BUTTON_BACK, view);
+            if (navButtonController.onButtonLongClick(BUTTON_BACK, view)
+                    && (mState & FLAG_SCREEN_PINNING_ACTIVE) == 0) {
+                mHandler.removeCallbacks(longPressTimeout);
+                longPressHandled.set(true);
+                return true;
+            }
             return false;
         });
     }
