@@ -44,14 +44,15 @@
         android:persistent="true"
         android:summary="@string/two_line_labels_summary"
         android:title="@string/two_line_labels" />
-    <ListPreference
+    <ListPreference xmlns:launcher="http://schemas.android.com/apk/res-auto"
         android:defaultValue="2"
         android:entries="@array/pref_recents_style_entries"
         android:entryValues="@array/pref_recents_style_values"
         android:key="pref_recents_style"
         android:persistent="true"
         android:summary="%s"
-        android:title="@string/pref_recents_style_title" />
+        android:title="@string/pref_recents_style_title"
+        launcher:iconSpaceReserved="false" />
     <SwitchPreference
         android:defaultValue="true"
         android:key="pref_icon_press_anim"
